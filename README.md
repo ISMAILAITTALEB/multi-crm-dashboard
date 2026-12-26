@@ -1,5 +1,8 @@
 # Pipeline CRM — Multi-User, Multi-Workspace Dashboard
 
+**Live demo:** https://multi-crm-dashboard.vercel.app (use “Fill demo login”)
+· **Portfolio:** https://ismail-portfolio-dun.vercel.app
+
 A polished, full-stack CRM dashboard built for split hosting:
 a React frontend on **Vercel**, an Express API + PostgreSQL on **Railway**.
 
