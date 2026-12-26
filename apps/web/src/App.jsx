@@ -190,9 +190,9 @@ export default function App() {
 
   const workspace = workspaces.find((w) => w.id === workspaceId);
   const nav = [
-    ['overview', 'Overview', '◈'], ['contacts', 'Contacts', '◎'],
-    ['companies', 'Companies', '▦'], ['deals', 'Deals', '◆'],
-    ['tasks', 'Tasks', '✓'], ['activities', 'Activities', '☰'],
+    ['overview', 'Overview', '01'], ['contacts', 'Contacts', '02'],
+    ['companies', 'Companies', '03'], ['deals', 'Deals', '04'],
+    ['tasks', 'Tasks', '05'], ['activities', 'Activities', '06'],
   ];
 
   return (
@@ -230,7 +230,8 @@ export default function App() {
       <main className="main">
         <header className="topbar">
           <div>
-            <h1>{label(view)}</h1>
+            <p className="eyebrow">{String(nav.findIndex(([k]) => k === view) + 1).padStart(2, '0')} — Pipeline CRM</p>
+            <h1>{label(view)}<em>.</em></h1>
             <p>{workspace ? `${workspace.name} · ${workspace.member_count || 1} member${(workspace.member_count || 1) > 1 ? 's' : ''} · your role: ${workspace.role}` : 'No workspace selected'}</p>
           </div>
           {view !== 'overview' && (
@@ -356,7 +357,7 @@ function AuthScreen({ onAuthed }) {
     <div className="auth">
       <section className="auth-hero">
         <div className="brand light"><span className="brand-mark">P</span> Pipeline CRM</div>
-        <h1>Every relationship, deal and follow-up — in one workspace.</h1>
+        <h1>Every relationship, <em>deal</em> and follow-up — in one workspace.</h1>
         <p>Multi-user, multi-workspace CRM with a live pipeline, tasks and activity history.
           Create a workspace for your team, or explore the seeded demo.</p>
         <ul>
@@ -364,6 +365,13 @@ function AuthScreen({ onAuthed }) {
           <li>Contacts and companies, scoped per workspace</li>
           <li>Tasks with priorities, due dates and overdue alerts</li>
         </ul>
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <span key={copy}>Contacts <i>✳</i> <em>Companies</em> <i>✳</i> Deals <i>✳</i> <em>Tasks</em> <i>✳</i> Activities <i>✳</i> <em>Pipeline</em> <i>✳</i>{' '}</span>
+            ))}
+          </div>
+        </div>
       </section>
       <section className="auth-card">
         <div className="tabs" role="tablist">
